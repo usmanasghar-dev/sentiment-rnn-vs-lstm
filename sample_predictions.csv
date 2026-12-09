@@ -1,0 +1,107 @@
+text,actual,rnn_pred,lstm_pred
+pensive contemplation amid the ancient ruins of a forgotten civilization,Neutral,Neutral,Neutral
+participating in a science fair to showcase a unique experiment sharing knowledge with peers,Neutral,Positive,Positive
+lost in the pages of a captivating novel transported to another world,Neutral,Positive,Neutral
+confident strides in the dance of life a ballroom where selfassuredness leads twirling through challenges with grace,Neutral,Positive,Neutral
+swept away by the river of regret the currents of the past refusing to release,Negative,Negative,Negative
+new painting in progress,Positive,Positive,Positive
+hosting a sleepover with friends this weekend preparing for a night of laughter and memories,Positive,Positive,Positive
+attending a virtual reality meetup,Positive,Positive,Positive
+admiring the dedication of volunteers at a local charity,Positive,Positive,Positive
+organized a community painting event turning blank canvases into a masterpiece of shared creativity paintingevent seniorartist,Positive,Neutral,Neutral
+jealousy a festering wound the pain intensifying with each glance at the garden of others achievements blooming beyond the fence,Neutral,Neutral,Negative
+gratitude for the small joys that each day brings,Positive,Positive,Positive
+enjoying a beautiful day at the park,Positive,Positive,Positive
+reflecting on personal growth achieved through life experiences,Neutral,Positive,Positive
+feeling a sense of fulfillment after helping others,Positive,Positive,Positive
+in the crowd of a taylor swift concert the lyrics of love story create an enchanting fairy tale,Neutral,Positive,Positive
+joyful laughter resonates through a lively summer carnival,Neutral,Positive,Neutral
+melancholy lingers a bittersweet serenade in the quietude of solitude,Negative,Neutral,Neutral
+in the labyrinth of despair the echoes of a broken heart reverberate endlessly,Negative,Negative,Negative
+participating in a schoolwide art exhibition witnessing creativity and spreading positive vibes,Positive,Positive,Positive
+joined a community choir harmonizing with fellow voices music creates bonds that withstand time communitychoir harmonyinaging,Positive,Positive,Positive
+melancholy painting the world in hues of nostalgia a canvas of bittersweet memories,Negative,Neutral,Neutral
+planning a garden makeover for spring,Positive,Positive,Positive
+hopeful about the prospects of a new business venture,Positive,Positive,Positive
+attempting to break the school record for the longest handstand wish me luck,Positive,Neutral,Neutral
+in the midst of the amazon rainforest a symphony of wildlife creates an orchestra of natures wonders,Positive,Neutral,Negative
+staring at the clock in class waiting for the bell to ring like its the most exciting event of the day classcountdown teenlife,Neutral,Negative,Neutral
+embarked on a road trip to revisit cherished places from the past nostalgia the ultimate travel companion roadtrip nostalgiatour,Positive,Neutral,Positive
+experimenting with a new hair color a bold change for a bold semester,Positive,Positive,Positive
+feeling a bit under the weather today,Negative,Positive,Positive
+reverence for the artistry displayed in a museum,Neutral,Neutral,Neutral
+immersed in a state of emotional numbness a shield against the storm of daily struggles,Neutral,Neutral,Neutral
+basking in the glow of accomplishment each milestone a stepping stone to happiness,Positive,Positive,Positive
+quiet evening with a good book,Positive,Positive,Positive
+rejuvenated by the salty breeze and the sound of waves at the seaside,Neutral,Neutral,Neutral
+serenity found in the stillness of nature a tranquil retreat from the chaos of the modern world,Positive,Positive,Positive
+jealousy poisons my thoughts resentment brewing within,Negative,Negative,Negative
+relishing a peaceful afternoon with a classic novel quiet moments are the best moments booklover peacefulafternoon,Positive,Positive,Positive
+boredom settles like dust life feels mundane,Negative,Negative,Neutral
+a soul adrift in the sea of solitude waves of loneliness crashing relentlessly,Negative,Negative,Negative
+heartfelt sadness after bidding farewell to a dear friend,Negative,Neutral,Neutral
+jealousy gnaws at my confidence a toxic emotion,Negative,Negative,Positive
+lost my headphones again how do they vanish into thin air headphonemystery teenlife,Negative,Negative,Negative
+devastated a heart in ruins the echoes of shattered dreams reverberating in the chambers a requiem for what once was whole,Negative,Negative,Negative
+as the credits roll a profound sense of nostalgia washes over reminiscent of cherished moments in classic films,Neutral,Neutral,Neutral
+accidentally spilled paint in art class abstract art right artclassadventures highschoolartist,Negative,Negative,Negative
+a melancholic symphony playing in the background the soundtrack of a wistful heart,Negative,Positive,Negative
+capturing the essence of a bustling market the photographer freezes moments in time each frame telling a unique and vibrant story,Positive,Neutral,Neutral
+at the summit of mount fuji a breathtaking sunrise that paints the sky with hues of accomplishment,Positive,Neutral,Neutral
+attending a live music concert tonight,Positive,Positive,Positive
+visited an art gallery appreciating the brushstrokes that tell tales of creativity art an eternal companion artgallery seniorartlover,Positive,Neutral,Neutral
+spellbound by the elegance of a ballroom dance under crystal chandeliers,Positive,Positive,Neutral
+in the realm of fashion the designer unveils a collection that tells a story blending innovation and tradition on the runway of creativity,Neutral,Positive,Positive
+a surprise visit from an old friend brought tears of joy,Neutral,Neutral,Neutral
+navigating the river of contentment a serene boat cruise through the tranquil waters of inner peace and acceptance,Positive,Positive,Positive
+bathed in the glow of inspiration a creative phoenix rising from the ashes of ordinary thoughts to explore new realms,Positive,Positive,Positive
+watching a heartwarming family drama tears flow freely as the characters overcome challenges leaving the viewer with a warm glow,Neutral,Positive,Negative
+wandering through the cemetery of lost dreams tombstones marking untold sorrows,Negative,Neutral,Negative
+attending a surprise birthday party organized by friends surrounded by love laughter and good company,Positive,Positive,Positive
+overflowing happiness welcoming a new family member,Neutral,Neutral,Neutral
+started a photography club at school capturing moments one snapshot at a time,Positive,Neutral,Neutral
+a compassionate rain tears of empathy falling gently nurturing the seeds of kindness in the garden of human connections,Neutral,Neutral,Positive
+haunted by regrets the ghost of the past lingers relentlessly,Negative,Neutral,Neutral
+the gymnasts unexpected fall during a routine sparks a wave of sympathy from the audience highlighting the vulnerability of sports,Neutral,Neutral,Positive
+a burst of creativity in the quiet solitude of an artists studio,Positive,Neutral,Neutral
+witnessed a heated argument in the cafeteria unpleasant atmosphere at lunch,Negative,Negative,Negative
+witnessing a heartwarming comeback in the hockey finals fans share tears of joy as the team secures a historic victory after adversity,Neutral,Positive,Positive
+joined a nature photography club capturing the beauty of the great outdoors every click is a connection to nature naturephotography seniorphotographer,Positive,Positive,Positive
+meditating by the serene lake finding inner peace,Positive,Neutral,Positive
+at a michael jackson tribute show moonwalking through the hits a celebration of the king of pop,Positive,Positive,Positive
+successfully cooked a gourmet meal for the family chef skills unlocked chefmode teenchef,Positive,Positive,Positive
+leafing through the pages of an old photo album nostalgia weaving tales of laughter and tears,Neutral,Neutral,Neutral
+drifting through the day with a nonchalant demeanor embracing the art of indifference,Neutral,Neutral,Positive
+gazing towards the horizon with hopeful eyes painting a canvas of dreams illuminated by the sun of optimism,Neutral,Positive,Neutral
+had a bad day at school everything seems to be going wrong,Negative,Neutral,Neutral
+reflecting on lifes journey grateful for the lessons learned,Positive,Positive,Positive
+started a blog about random thoughts and musings blogging is the new diary bloggerlife teenblogger,Neutral,Positive,Positive
+a journey into the past flipping through the pages of an old diary nostalgia taking the lead,Neutral,Neutral,Neutral
+attended a wine tasting event savoring the richness of flavors that age like fine wine cheers to the golden years winetasting seniorwinelover,Positive,Neutral,Neutral
+at the summit of machu picchu a breathtaking panorama that whispers the secrets of ancient civilizations,Positive,Neutral,Neutral
+experimenting with a new recipe for a school bake sale baking adventures in the kitchen,Neutral,Neutral,Neutral
+like a comet of inspiration streaking through the sky of creativity leaving trails of brilliance,Positive,Positive,Positive
+savoring the warmth of a cup of cocoa on a chilly winter evening,Neutral,Positive,Positive
+embarking on a journey of discovery fueled by curiosity and a thirst for knowledge,Neutral,Neutral,Neutral
+tears the ink staining the pages of a journal a testament to silent grief,Negative,Neutral,Neutral
+embarking on a culinary adventure savoring exotic flavors around the world,Neutral,Neutral,Neutral
+survived a group project without any drama miracles do happen groupprojectsuccess teenachievements,Positive,Neutral,Negative
+numb to the chaos emotions locked away a stoic facade concealing the inner turmoil,Neutral,Neutral,Neutral
+in the labyrinth of grief the walls echo with the footsteps of lost joy,Negative,Negative,Negative
+despite meticulous training the swimmer faces disappointment as a splitsecond miscalculation costs them the lead in a crucial race,Neutral,Negative,Positive
+whispers of inspiration from the rustling leaves in a serene forest,Positive,Neutral,Positive
+painful echoes of a love once cherished now lost in the abyss of time,Neutral,Negative,Negative
+political discussions heating up on the timeline,Negative,Negative,Positive
+feeling bitter about the unfairness in the workplace,Negative,Positive,Positive
+attending a school club meeting to explore new interests dabbling in extracurricular activities,Neutral,Neutral,Neutral
+celebrating a friends birthday tonight,Positive,Positive,Positive
+compassion shown through acts of kindness in the community,Positive,Positive,Positive
+a playful escapade in the carnival of life carousel laughter and cotton candy dreams swirling in the joyous atmosphere,Positive,Positive,Positive
+awestruck by the breathtaking sunrise over the mountains,Positive,Positive,Positive
+bitterness a bitter chill in the air freezing moments into icicles of resentment that dangle precariously over the landscape of memory,Neutral,Negative,Negative
+in the garden of contentment each bloom whispers tales of inner peace and joy,Positive,Positive,Positive
+facing a defeat in the championship the boxer reflects on the challenges vowing to return stronger and more determined in the next bout,Neutral,Neutral,Neutral
+haunted by the specter of lost possibilities a ghost that refuses to fade away,Negative,Neutral,Neutral
+daydreaming about the upcoming prom the dress the dance its a fairytale in the making,Positive,Positive,Positive
+a sense of accomplishment after completing a challenging workout,Positive,Neutral,Neutral
+hopeful whispers of wind carrying the promises of a brighter tomorrow a symphony of optimism in the air of possibilities,Neutral,Positive,Neutral
