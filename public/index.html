@@ -3,171 +3,411 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scratch RNN vs. LSTM — Sentiment Demo</title>
+  <title>Scratch RNN vs. LSTM — Sentiment Lab</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 0 16px;
-      background: #f8fafc;
-      color: #0f172a;
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-2: rgba(30, 41, 59, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --err: #f87171;
+      --neu: #fbbf24;
     }
-    h1 { margin-bottom: 6px; }
-    .sub { color: #475569; margin-bottom: 20px; }
-    .cards {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(129, 140, 248, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 18px 60px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 740px;
+    }
+
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 16px;
+      margin-bottom: 22px;
     }
-    .card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .metric { font-size: 24px; font-weight: bold; margin-top: 6px; }
-    .chart-box {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 24px;
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .chart-wrap {
       text-align: center;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px;
     }
-    .chart-box img { max-width: 100%; height: auto; border-radius: 6px; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .chart-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     input, select {
-      padding: 8px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 14px;
-      background: #fff;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
     }
+
+    input { min-width: 240px; flex: 1; }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
+      min-width: 680px;
     }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #e2e8f0;
+
+    th {
+      background: rgba(30, 41, 59, 0.92);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       text-align: left;
-      font-size: 14px;
+      padding: 12px 14px;
     }
-    th { background: #f1f5f9; }
-    .match { color: #15803d; font-weight: 600; }
-    .miss { color: #b91c1c; font-weight: 600; }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pill-pos { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .pill-neg { background: rgba(248, 113, 113, 0.15); color: #fca5a5; }
+    .pill-neu { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+
+    .ok { color: var(--ok); font-weight: 600; }
+    .err { color: var(--err); font-weight: 600; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
-  <h1>Scratch RNN vs. LSTM Sentiment Comparison</h1>
-  <p class="sub">Evaluated on identical held-out test split (3 classes: Negative, Neutral, Positive)</p>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">PyTorch From-Scratch Benchmark • 3-Class Sentiment</div>
+      <h1>Scratch RNN vs. LSTM Sentiment Lab</h1>
+      <p class="subtitle">
+        Side-by-side comparison of a Basic RNN and an LSTM implemented from scratch with class-weighted loss and masked mean pooling on an identical held-out test split.
+      </p>
+    </header>
 
-  <div class="cards">
-    <div class="card">
-      <div>Basic RNN (Test Accuracy)</div>
-      <div class="metric">59.43%</div>
-      <div>Macro F1: 0.5921</div>
-    </div>
-    <div class="card">
-      <div>LSTM (Test Accuracy)</div>
-      <div class="metric">62.26%</div>
-      <div>Macro F1: 0.6037</div>
-    </div>
-    <div class="card">
-      <div>Gain (LSTM vs RNN)</div>
-      <div class="metric">+2.83%</div>
-      <div>+0.0116 Macro F1</div>
-    </div>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Basic RNN (Test Accuracy)</div>
+        <div class="kpi-value">59.43%</div>
+        <div class="kpi-sub">Macro F1: 0.5921</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 59.43%;"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">LSTM (Test Accuracy)</div>
+        <div class="kpi-value">62.26%</div>
+        <div class="kpi-sub">Macro F1: 0.6037</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 62.26%;"></div></div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">LSTM Advantage</div>
+        <div class="kpi-value">+2.83%</div>
+        <div class="kpi-sub">+0.0116 Macro F1 over RNN</div>
+        <div class="bar-track"><div class="bar-fill" style="width: 78%;"></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Training &amp; Validation Dynamics</h2>
+        <span style="color: var(--muted); font-size: 0.86rem;">Same splits • Same seed</span>
+      </div>
+      <div class="chart-wrap">
+        <img src="./training_curves.png" alt="Training and validation curves for Scratch RNN and LSTM" />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Held-Out Test Predictions Explorer</h2>
+        <div class="toolbar">
+          <input type="text" id="searchInput" placeholder="Search sample text..." />
+          <select id="labelFilter">
+            <option value="ALL">All Classes</option>
+            <option value="Positive">Positive</option>
+            <option value="Neutral">Neutral</option>
+            <option value="Negative">Negative</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sample Text</th>
+              <th>Actual</th>
+              <th>RNN Prediction</th>
+              <th>LSTM Prediction</th>
+            </tr>
+          </thead>
+          <tbody id="predictionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Built with PyTorch • Deployed on Vercel (`public/` static bundle)
+    </footer>
   </div>
-
-  <div class="chart-box">
-    <h3>Training &amp; Validation Curves</h3>
-    <img src="./training_curves.png" alt="Training Curves" />
-  </div>
-
-  <h3>Sample Test Predictions</h3>
-  <div class="controls">
-    <input type="text" id="searchInput" placeholder="Search text..." />
-    <select id="actualFilter">
-      <option value="ALL">All Actual Labels</option>
-      <option value="Positive">Positive</option>
-      <option value="Neutral">Neutral</option>
-      <option value="Negative">Negative</option>
-    </select>
-  </div>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Text</th>
-        <th>Actual</th>
-        <th>RNN Pred</th>
-        <th>LSTM Pred</th>
-      </tr>
-    </thead>
-    <tbody id="rowsBody"></tbody>
-  </table>
 
   <script>
-    let allRows = [];
+    let rows = [];
 
-    function parseCSV(csvText) {
-      const lines = csvText.trim().split(/\r?\n/);
-      const headers = lines[0].split(",");
-      return lines.slice(1).map(line => {
-        const parts = [];
-        let cur = "", inQuotes = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') inQuotes = !inQuotes;
-          else if (ch === "," && !inQuotes) { parts.push(cur); cur = ""; }
-          else cur += ch;
+    function badgeClass(label) {
+      const l = (label || "").toLowerCase();
+      if (l.includes("pos")) return "pill pill-pos";
+      if (l.includes("neg")) return "pill pill-neg";
+      return "pill pill-neu";
+    }
+
+    function splitCSVLine(line) {
+      const cols = [];
+      let cur = "";
+      let quotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          quotes = !quotes;
+        } else if (ch === "," && !quotes) {
+          cols.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
         }
-        parts.push(cur);
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h.trim()] = (parts[idx] || "").trim();
-        });
-        return obj;
+      }
+      cols.push(cur);
+      return cols.map(c => c.trim().replace(/^"|"$/g, ""));
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return [];
+      const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase());
+      return lines.slice(1).map(line => {
+        const vals = splitCSVLine(line);
+        const item = {};
+        headers.forEach((h, idx) => { item[h] = vals[idx] || ""; });
+        return {
+          text: item.text || item.sentence || item.content || "",
+          actual: item.actual || item.true_label || item.label || "",
+          rnn_pred: item.rnn_pred || item.rnn || "",
+          lstm_pred: item.lstm_pred || item.lstm || ""
+        };
       });
     }
 
-    function renderTable() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const labelFilter = document.getElementById("actualFilter").value;
-      const filtered = allRows.filter(r => {
-        const matchesText = (r.text || "").toLowerCase().includes(q);
-        const matchesLabel = labelFilter === "ALL" || r.actual === labelFilter;
-        return matchesText && matchesLabel;
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const selected = document.getElementById("labelFilter").value;
+      const body = document.getElementById("predictionsBody");
+
+      const filtered = rows.filter(r => {
+        const matchQuery = !query || r.text.toLowerCase().includes(query);
+        const matchLabel = selected === "ALL" || r.actual.toLowerCase() === selected.toLowerCase();
+        return matchQuery && matchLabel;
       });
 
-      const tbody = document.getElementById("rowsBody");
-      tbody.innerHTML = filtered.slice(0, 40).map(r => {
-        const rnnCls = r.rnn_pred === r.actual ? "match" : "miss";
-        const lstmCls = r.lstm_pred === r.actual ? "match" : "miss";
-        return `<tr>
-          <td>${r.text || ""}</td>
-          <td>${r.actual || ""}</td>
-          <td class="${rnnCls}">${r.rnn_pred || ""}</td>
-          <td class="${lstmCls}">${r.lstm_pred || ""}</td>
-        </tr>`;
+      if (!filtered.length) {
+        body.innerHTML = `<tr><td colspan="4" style="color: var(--muted); text-align: center;">No matching rows found.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.slice(0, 50).map(r => {
+        const rnnOk = r.rnn_pred && r.actual && r.rnn_pred.toLowerCase() === r.actual.toLowerCase();
+        const lstmOk = r.lstm_pred && r.actual && r.lstm_pred.toLowerCase() === r.actual.toLowerCase();
+        return `
+          <tr>
+            <td>${r.text}</td>
+            <td><span class="${badgeClass(r.actual)}">${r.actual || "-"}</span></td>
+            <td class="${rnnOk ? "ok" : "err"}">${r.rnn_pred || "-"}</td>
+            <td class="${lstmOk ? "ok" : "err"}">${r.lstm_pred || "-"}</td>
+          </tr>
+        `;
       }).join("");
     }
 
     fetch("./sample_predictions.csv")
       .then(res => res.text())
       .then(txt => {
-        allRows = parseCSV(txt);
-        renderTable();
+        rows = parseCSV(txt);
+        render();
+      })
+      .catch(() => {
+        document.getElementById("predictionsBody").innerHTML =
+          `<tr><td colspan="4" style="color: var(--muted);">Place <code>sample_predictions.csv</code> inside <code>public/</code> to populate rows.</td></tr>`;
       });
 
-    document.getElementById("searchInput").addEventListener("input", renderTable);
-    document.getElementById("actualFilter").addEventListener("change", renderTable);
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("labelFilter").addEventListener("change", render);
   </script>
 </body>
 </html>
