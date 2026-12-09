@@ -241,7 +241,6 @@
       color: var(--muted);
     }
 
-    /* Dedicated GitHub Section */
     .repo-box {
       display: flex;
       justify-content: space-between;
@@ -262,7 +261,6 @@
       margin-top: 4px;
     }
 
-    /* Dedicated Project Report Section */
     .report-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -396,8 +394,8 @@
 
     .table-box {
       overflow-x: auto;
-      border-radius: 14px;
       border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
     table {
@@ -441,13 +439,6 @@
 
     .ok { color: var(--emerald); font-weight: 700; }
     .miss { color: var(--rose); font-weight: 700; }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
@@ -508,7 +499,6 @@
       </div>
     </section>
 
-    <!-- Dedicated Section 1: GitHub Repository Link -->
     <section class="panel" id="github-section">
       <div class="panel-head">
         <h2>GitHub Repository</h2>
@@ -525,7 +515,6 @@
       </div>
     </section>
 
-    <!-- Dedicated Section 2: Project Report -->
     <section class="panel" id="report-section">
       <div class="panel-head">
         <h2>Project Report</h2>
@@ -560,7 +549,7 @@
     </section>
 
     <section class="grid-2">
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <h2>Interactive Sentiment Simulator</h2>
           <span>Heuristic preview</span>
@@ -585,7 +574,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="card">
         <div class="panel-head">
           <h2>Training &amp; Validation Curves</h2>
           <span>Identical split &amp; seed</span>
@@ -624,10 +613,6 @@
         </table>
       </div>
     </section>
-
-    <footer class="footer">
-      M Usman Asghar (Roll No: 235) • Scratch RNN vs. LSTM Sentiment Project
-    </footer>
   </div>
 
   <script>
