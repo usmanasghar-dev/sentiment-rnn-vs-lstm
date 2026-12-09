@@ -24,5 +24,6 @@ Evaluated on the same held-out test split:
 4. Save checkpoints to `weights/` and evaluation outputs (`training_curves.png`, `sample_predictions.csv`) to `results/`.
 
 ## Links
-- **Live Demo (Vercel):** `[Add your Vercel URL here]`
-- **Presentation Video (YouTube):** `[Add your YouTube URL here]`
+- **GitHub Repository:** https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm
+- **Live Demo (Vercel):** `https://your-project-name.vercel.app`
+- **Presentation Video (YouTube):** `https://youtu.be/your-video-id`
