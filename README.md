@@ -25,5 +25,5 @@ Evaluated on the same held-out test split:
 
 ## Links
 - **GitHub Repository:** https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm
-- **Live Demo (Vercel):** `https://your-project-name.vercel.app`
-- **Presentation Video (YouTube):** `https://youtu.be/your-video-id`
+- **Live Demo (Vercel):** Deployment
+sentiment-rnn-vs-lstm-e3hca7bep-usmanasghar-dev.vercel.app
