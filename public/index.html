@@ -6,70 +6,64 @@
   <title>Scratch RNN vs. LSTM — Sentiment Lab</title>
   <style>
     :root {
-      --bg: #050811;
-      --card: rgba(15, 23, 42, 0.74);
-      --card-2: rgba(30, 41, 59, 0.56);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.36);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --indigo: #818cf8;
-      --emerald: #34d399;
-      --rose: #fb7185;
-      --amber: #fbbf24;
+      --bg: #f6f4ef;
+      --paper: #ffffff;
+      --warm: #efeae0;
+      --ink: #17191c;
+      --muted: #5c626e;
+      --line: #e3ddd1;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --indigo: #4338ca;
+      --indigo-soft: #e0e7ff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(ellipse 70% 45% at 15% 0%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(ellipse 65% 45% at 88% 5%, rgba(129, 140, 248, 0.16), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.62;
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#d8d0c1 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.6;
       padding: 28px 18px 64px;
-      min-height: 100vh;
     }
 
-    .wrap {
+    .page {
       max-width: 1120px;
       margin: 0 auto;
     }
 
-    .topbar {
+    /* Header Bar */
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .brand-pill {
+    .tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--cyan);
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--teal);
+      box-shadow: 0 2px 8px rgba(23, 25, 28, 0.04);
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
-
-    .nav-links {
+    .nav {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -79,47 +73,45 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 9px 15px;
+      border-radius: 11px;
       font-size: 0.86rem;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn:hover {
-      border-color: var(--border-glow);
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(23, 25, 28, 0.08);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--indigo));
-      color: #061021;
-      border: none;
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
     }
 
+    /* Hero Card */
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
+      background: var(--paper);
+      border: 1px solid var(--line);
       border-radius: 22px;
       padding: 30px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(23, 25, 28, 0.04);
     }
 
     .hero h1 {
-      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.45rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.18;
+      line-height: 1.15;
       margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #c7d2fe 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
@@ -128,246 +120,240 @@
       font-size: 0.98rem;
     }
 
-    .meta-strip {
+    .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 8px;
+      margin-top: 16px;
     }
 
-    .chip {
+    .pill {
       font-size: 0.8rem;
-      color: #cbd5e1;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
+      font-weight: 600;
+      background: var(--warm);
+      color: var(--ink);
+      padding: 5px 12px;
       border-radius: 8px;
+      border: 1px solid var(--line);
     }
 
-    .grid-3 {
+    /* Bento Metrics */
+    .bento-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 18px;
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       padding: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 20px rgba(23, 25, 28, 0.03);
     }
 
-    .kpi:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-glow);
-    }
-
-    .kpi-top {
+    .stat-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--muted);
-      font-size: 0.85rem;
       margin-bottom: 10px;
     }
 
-    .kpi-num {
-      font-size: 2rem;
+    .stat-val {
+      font-size: 2.05rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
 
-    .kpi-foot {
+    .stat-note {
       margin-top: 6px;
       font-size: 0.85rem;
-      color: var(--cyan);
+      font-weight: 600;
+      color: var(--teal);
     }
 
-    .meter {
-      height: 7px;
-      width: 100%;
-      background: rgba(148, 163, 184, 0.15);
+    .track {
+      height: 8px;
+      background: var(--warm);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 12px;
     }
 
-    .meter > span {
-      display: block;
+    .track > div {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+      background: var(--teal);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
-    }
+    .track.amber > div { background: var(--amber); }
+    .track.indigo > div { background: var(--indigo); }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 18px;
+    /* Sections */
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       padding: 22px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(23, 25, 28, 0.03);
     }
 
-    .grid-2 .panel {
-      margin-bottom: 0;
-    }
-
-    .panel-head {
+    .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .panel-head h2 {
+    .card-head h2 {
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    .panel-head span {
-      font-size: 0.82rem;
+    .card-head span {
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
-    /* Dedicated GitHub Section */
-    .repo-box {
+    /* Separate GitHub Section */
+    .gh-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      gap: 14px;
+      background: var(--warm);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 16px 18px;
     }
 
-    .repo-url {
+    .gh-link-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.92rem;
-      color: var(--cyan);
+      font-size: 0.9rem;
+      color: var(--indigo);
+      font-weight: 600;
       word-break: break-all;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* Dedicated Project Report Section */
-    .report-grid {
+    /* Separate Project Report Section */
+    .report-cols {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
     }
 
-    .report-card {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+    .r-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px;
     }
 
-    .report-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--cyan);
+    .r-box h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--amber);
       margin-bottom: 8px;
     }
 
-    .report-card p, .report-card li {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .report-card ul {
+    .r-box ul {
       padding-left: 18px;
       display: grid;
       gap: 6px;
+      font-size: 0.9rem;
+      color: var(--ink);
     }
+
+    /* Simulator + Chart */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .two-col .card { margin-bottom: 0; }
 
     textarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 88px;
       resize: vertical;
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       outline: none;
     }
 
-    textarea:focus {
-      border-color: var(--cyan);
-    }
+    textarea:focus { border-color: var(--teal); }
 
-    .samples {
+    .chips-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
     }
 
-    .sample-btn {
+    .chip-btn {
       font-size: 0.78rem;
-      padding: 5px 10px;
+      font-weight: 600;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--card-2);
-      color: #cbd5e1;
-      border: 1px solid var(--border);
+      background: var(--warm);
+      color: var(--ink);
+      border: 1px solid var(--line);
       cursor: pointer;
     }
 
-    .sample-btn:hover {
-      border-color: var(--cyan);
-      color: #fff;
-    }
+    .chip-btn:hover { background: var(--teal-soft); border-color: var(--teal); }
 
-    .pred-boxes {
+    .sim-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-top: 14px;
     }
 
-    .pred-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
+    .sim-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px 14px;
     }
 
-    .pred-box .lbl {
-      font-size: 0.78rem;
+    .sim-box small {
+      display: block;
       color: var(--muted);
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .pred-box .val {
+    .sim-box strong {
       font-size: 1.05rem;
-      font-weight: 700;
     }
 
-    .curve-frame {
-      background: var(--card-2);
-      border: 1px solid var(--border);
+    .img-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px;
       text-align: center;
     }
 
-    .curve-frame img {
+    .img-box img {
       max-width: 100%;
       height: auto;
       border-radius: 10px;
@@ -375,56 +361,53 @@
       margin: 0 auto;
     }
 
-    .filters {
+    /* Table */
+    .controls {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
     input, select {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 9px 13px;
+      padding: 9px 12px;
       font-size: 0.9rem;
       outline: none;
     }
 
     input { min-width: 220px; flex: 1; }
-    input:focus, select:focus { border-color: var(--cyan); }
+    input:focus, select:focus { border-color: var(--teal); }
 
-    .table-box {
+    .tbl-wrap {
       overflow-x: auto;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 680px;
+      min-width: 660px;
     }
 
     th {
-      background: rgba(30, 41, 59, 0.92);
+      background: var(--warm);
       color: var(--muted);
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 14px;
     }
 
     td {
       padding: 11px 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       font-size: 0.89rem;
       vertical-align: top;
-    }
-
-    tr:hover td {
-      background: rgba(56, 189, 248, 0.04);
     }
 
     .badge {
@@ -435,14 +418,14 @@
       font-weight: 700;
     }
 
-    .b-pos { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
-    .b-neg { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
-    .b-neu { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .b-pos { background: var(--teal-soft); color: var(--teal); }
+    .b-neg { background: var(--rose-soft); color: var(--rose); }
+    .b-neu { background: var(--amber-soft); color: var(--amber); }
 
-    .ok { color: var(--emerald); font-weight: 700; }
+    .hit { color: var(--teal); font-weight: 700; }
     .miss { color: var(--rose); font-weight: 700; }
 
-    .footer {
+    .foot {
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
@@ -451,158 +434,146 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand-pill">
-        <span class="dot"></span>
-        PyTorch From-Scratch • 3-Class Sentiment
-      </div>
-      <div class="nav-links">
+  <div class="page">
+    <div class="top">
+      <div class="tag">PyTorch From Scratch • 3-Class Sentiment</div>
+      <div class="nav">
         <a class="btn" href="#github-section">GitHub Repository</a>
         <a class="btn" href="#report-section">Project Report</a>
-        <button class="btn btn-primary" onclick="document.getElementById('explorer').scrollIntoView({behavior:'smooth'})">Explore Predictions</button>
+        <button class="btn btn-dark" onclick="document.getElementById('predictions-section').scrollIntoView({behavior:'smooth'})">Predictions Table</button>
       </div>
     </div>
 
     <header class="hero">
       <h1>Scratch RNN vs. LSTM Sentiment Lab</h1>
       <p>
-        Comparative evaluation of a custom <strong>Basic RNN</strong> and a gated <strong>LSTM</strong> built from scratch in PyTorch with class-weighted loss and masked mean pooling on a shared held-out test split.
+        Side-by-side benchmark of a custom <strong>Basic RNN</strong> and a gated <strong>LSTM</strong> implemented from scratch in PyTorch with class-weighted loss and masked mean pooling on identical data splits.
       </p>
-      <div class="meta-strip">
-        <span class="chip">Classes: Negative • Neutral • Positive</span>
-        <span class="chip">Split: 70% Train / 15% Val / 15% Test</span>
-        <span class="chip">Pooling: Masked Non-PAD Mean</span>
+      <div class="pills">
+        <span class="pill">Classes: Negative • Neutral • Positive</span>
+        <span class="pill">Split: 70% Train / 15% Val / 15% Test</span>
+        <span class="pill">Pooling: Masked Non-PAD Mean</span>
       </div>
     </header>
 
-    <section class="grid-3">
-      <div class="kpi">
-        <div class="kpi-top">
-          <span>Basic RNN (Scratch)</span>
-          <span>Baseline</span>
-        </div>
-        <div class="kpi-num">59.43%</div>
-        <div class="kpi-foot">Macro F1: 0.5921</div>
-        <div class="meter"><span style="width: 59.43%;"></span></div>
+    <section class="bento-3">
+      <div class="stat-card">
+        <div class="stat-head"><span>Basic RNN (Scratch)</span><span>Baseline</span></div>
+        <div class="stat-val">59.43%</div>
+        <div class="stat-note">Macro F1: 0.5921</div>
+        <div class="track amber"><div style="width: 59.43%;"></div></div>
       </div>
 
-      <div class="kpi">
-        <div class="kpi-top">
-          <span>LSTM (Scratch)</span>
-          <span>Gated Cell</span>
-        </div>
-        <div class="kpi-num">62.26%</div>
-        <div class="kpi-foot">Macro F1: 0.6037</div>
-        <div class="meter"><span style="width: 62.26%;"></span></div>
+      <div class="stat-card">
+        <div class="stat-head"><span>LSTM (Scratch)</span><span>Gated State</span></div>
+        <div class="stat-val">62.26%</div>
+        <div class="stat-note">Macro F1: 0.6037</div>
+        <div class="track"><div style="width: 62.26%;"></div></div>
       </div>
 
-      <div class="kpi">
-        <div class="kpi-top">
-          <span>Net Gain (LSTM vs RNN)</span>
-          <span>Test Split</span>
-        </div>
-        <div class="kpi-num">+2.83%</div>
-        <div class="kpi-foot">+0.0116 Macro F1</div>
-        <div class="meter"><span style="width: 78%;"></span></div>
+      <div class="stat-card">
+        <div class="stat-head"><span>Gain (LSTM vs RNN)</span><span>Held-Out Test</span></div>
+        <div class="stat-val">+2.83%</div>
+        <div class="stat-note">+0.0116 Macro F1</div>
+        <div class="track indigo"><div style="width: 76%;"></div></div>
       </div>
     </section>
 
-    <!-- Dedicated Section 1: GitHub Repository Link -->
-    <section class="panel" id="github-section">
-      <div class="panel-head">
+    <!-- Dedicated Section 1: GitHub Repository -->
+    <section class="card" id="github-section">
+      <div class="card-head">
         <h2>GitHub Repository</h2>
-        <span>Source code, checkpoints &amp; dataset splits</span>
+        <span>Code, checkpoints, splits &amp; markdown docs</span>
       </div>
-      <div class="repo-box">
+      <div class="gh-strip">
         <div>
-          <div style="font-weight: 700; font-size: 0.98rem;">usmanasghar-dev/sentiment-rnn-vs-lstm</div>
-          <div class="repo-url">https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm</div>
+          <div style="font-weight: 800; font-size: 0.98rem;">usmanasghar-dev/sentiment-rnn-vs-lstm</div>
+          <div class="gh-link-text">https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm</div>
         </div>
-        <a class="btn btn-primary" href="https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm" target="_blank" rel="noopener">
-          Open on GitHub
+        <a class="btn btn-dark" href="https://github.com/usmanasghar-dev/sentiment-rnn-vs-lstm" target="_blank" rel="noopener">
+          Visit Repository
         </a>
       </div>
     </section>
 
     <!-- Dedicated Section 2: Project Report -->
-    <section class="panel" id="report-section">
-      <div class="panel-head">
+    <section class="card" id="report-section">
+      <div class="card-head">
         <h2>Project Report</h2>
         <span>Dataset challenges, architectures, test metrics &amp; error analysis</span>
       </div>
-      <div class="report-grid">
-        <div class="report-card">
+      <div class="report-cols">
+        <div class="r-box">
           <h3>1. Dataset &amp; Preparation Challenges</h3>
           <ul>
-            <li><strong>3-Class Mapping &amp; Split:</strong> Grouped into Negative (0), Neutral (1), and Positive (2) using a fixed 70% Train / 15% Val / 15% Test stratified split (<code>random_state=42</code>).</li>
-            <li><strong>Class Imbalance:</strong> Balanced class weights in <code>CrossEntropyLoss</code> prevent minority sentiment classes from being overshadowed.</li>
-            <li><strong>Padding Control:</strong> Masked mean pooling over non-padding tokens avoids trailing <code>&lt;PAD&gt;</code> dilution.</li>
+            <li><strong>3-Class Split:</strong> Mapped into Negative (0), Neutral (1), and Positive (2) on a stratified 70% Train / 15% Val / 15% Test split (<code>random_state=42</code>).</li>
+            <li><strong>Class Imbalance:</strong> Class-weighted <code>CrossEntropyLoss</code> balances gradients across classes.</li>
+            <li><strong>Padding Control:</strong> Masked mean pooling over non-padding tokens avoids trailing <code>&lt;PAD&gt;</code> noise.</li>
           </ul>
         </div>
 
-        <div class="report-card">
-          <h3>2. From-Scratch Architectures</h3>
+        <div class="r-box">
+          <h3>2. Architectures (From Scratch)</h3>
           <ul>
-            <li><strong>Basic RNN (<code>ScratchRNN</code>):</strong> Learnable embeddings, recurrent hidden updates, dropout, masked mean pooling, and linear head. Fast per step, but sensitive to gradient decay across longer spans.</li>
-            <li><strong>LSTM (<code>ScratchLSTM</code>):</strong> Uses input, forget, candidate cell, and output gates with a cell state to preserve contextual cues better across sequences.</li>
+            <li><strong>Basic RNN:</strong> Embeddings, recurrent hidden update, dropout, masked mean pooling, and linear output layer; fast per step but sensitive to gradient decay.</li>
+            <li><strong>LSTM:</strong> Input, forget, candidate cell, and output gates with a cell state to retain context better over sequences.</li>
           </ul>
         </div>
 
-        <div class="report-card">
+        <div class="r-box">
           <h3>3. Test Results &amp; Error Analysis</h3>
           <ul>
-            <li><strong>Metrics:</strong> Basic RNN achieved <strong>59.43%</strong> accuracy (<strong>0.5921</strong> Macro F1); LSTM achieved <strong>62.26%</strong> accuracy (<strong>0.6037</strong> Macro F1), a <strong>+2.83%</strong> gain.</li>
-            <li><strong>Error Analysis:</strong> Clear positive/negative posts are handled well by both models; LSTM handles neutral framing more reliably, while sarcastic or ambiguous text remains challenging.</li>
+            <li><strong>Scores:</strong> RNN reached <strong>59.43%</strong> accuracy (<strong>0.5921</strong> Macro F1); LSTM reached <strong>62.26%</strong> accuracy (<strong>0.6037</strong> Macro F1), a <strong>+2.83%</strong> gain.</li>
+            <li><strong>Errors:</strong> Clear polarity is classified well by both; LSTM captures neutral framing more reliably, while sarcastic or ambiguous posts remain tough.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Interactive Sentiment Simulator</h2>
-          <span>Heuristic preview</span>
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>Interactive Sentiment Tester</h2>
+          <span>Quick heuristic check</span>
         </div>
-        <textarea id="simText" placeholder="Type a sentence to preview sentiment cues...">Really loved how smoothly the model trained and improved on nuanced sentences!</textarea>
-        <div class="samples">
-          <button class="sample-btn" type="button" onclick="setSample('Really loved how smoothly the model trained and improved!')">Positive Sample</button>
-          <button class="sample-btn" type="button" onclick="setSample('The update is okay, nothing special or unexpected today.')">Neutral Sample</button>
-          <button class="sample-btn" type="button" onclick="setSample('Terrible crash and frustrating bugs ruined the whole session.')">Negative Sample</button>
+        <textarea id="simInput" placeholder="Write a sample sentence...">Really loved how smoothly the model trained and improved on nuanced sentences!</textarea>
+        <div class="chips-row">
+          <button class="chip-btn" type="button" onclick="pickSample('Really loved how smoothly the model trained and improved!')">Positive Example</button>
+          <button class="chip-btn" type="button" onclick="pickSample('The update is okay, nothing special or unexpected today.')">Neutral Example</button>
+          <button class="chip-btn" type="button" onclick="pickSample('Terrible crash and frustrating bugs ruined the whole session.')">Negative Example</button>
         </div>
-        <button class="btn btn-primary" type="button" onclick="runSimulator()">Run Comparison</button>
+        <button class="btn btn-dark" type="button" onclick="testSentence()">Compare Outputs</button>
 
-        <div class="pred-boxes">
-          <div class="pred-box">
-            <div class="lbl">Basic RNN Simulation</div>
-            <div class="val" id="rnnSimOut">Positive</div>
+        <div class="sim-grid">
+          <div class="sim-box">
+            <small>Basic RNN Preview</small>
+            <strong id="rnnOut">Positive</strong>
           </div>
-          <div class="pred-box">
-            <div class="lbl">LSTM Simulation</div>
-            <div class="val" id="lstmSimOut">Positive</div>
+          <div class="sim-box">
+            <small>LSTM Preview</small>
+            <strong id="lstmOut">Positive</strong>
           </div>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-head">
+      <div class="card">
+        <div class="card-head">
           <h2>Training &amp; Validation Curves</h2>
-          <span>Identical split &amp; seed</span>
+          <span>Same split &amp; seed</span>
         </div>
-        <div class="curve-frame">
+        <div class="img-box">
           <img src="./training_curves.png" alt="Training and validation curves" />
         </div>
       </div>
     </section>
 
-    <section class="panel" id="explorer" style="margin-top: 22px;">
-      <div class="panel-head">
-        <h2>Held-Out Test Predictions Explorer</h2>
-        <div class="filters">
-          <input type="text" id="searchInput" placeholder="Search text in sample_predictions.csv..." />
-          <select id="labelFilter">
-            <option value="ALL">All Actual Labels</option>
+    <section class="card" id="predictions-section">
+      <div class="card-head">
+        <h2>Test Predictions Explorer</h2>
+        <div class="controls">
+          <input type="text" id="qInput" placeholder="Search sample_predictions.csv..." />
+          <select id="clsSelect">
+            <option value="ALL">All Labels</option>
             <option value="Positive">Positive</option>
             <option value="Neutral">Neutral</option>
             <option value="Negative">Negative</option>
@@ -610,7 +581,7 @@
         </div>
       </div>
 
-      <div class="table-box">
+      <div class="tbl-wrap">
         <table>
           <thead>
             <tr>
@@ -620,131 +591,89 @@
               <th>LSTM Pred</th>
             </tr>
           </thead>
-          <tbody id="predRows"></tbody>
+          <tbody id="tableRows"></tbody>
         </table>
       </div>
     </section>
 
-    <footer class="footer">
+    <footer class="foot">
       M Usman Asghar (Roll No: 235) • Scratch RNN vs. LSTM Sentiment Project
     </footer>
   </div>
 
   <script>
-    let allRows = [];
+    let rows = [];
 
-    function setSample(txt) {
-      document.getElementById("simText").value = txt;
-      runSimulator();
+    function pickSample(t) {
+      document.getElementById("simInput").value = t;
+      testSentence();
     }
 
-    function scoreText(txt) {
+    function predictCue(txt) {
       const s = txt.toLowerCase();
-      const posWords = ["love", "loved", "great", "awesome", "good", "happy", "best", "improved", "smoothly", "nice", "enjoy"];
-      const negWords = ["bad", "terrible", "worst", "hate", "hated", "bug", "bugs", "crash", "frustrating", "poor", "slow", "ruined"];
-      let pos = 0, neg = 0;
-      posWords.forEach(w => { if (s.includes(w)) pos++; });
-      negWords.forEach(w => { if (s.includes(w)) neg++; });
-
-      if (pos === 0 && neg === 0) return { rnn: "Positive", lstm: "Neutral" };
-      if (pos >= neg) return { rnn: "Positive", lstm: "Positive" };
+      const pos = ["love", "loved", "great", "awesome", "good", "happy", "best", "improved", "smoothly", "nice"];
+      const neg = ["bad", "terrible", "worst", "hate", "hated", "bug", "bugs", "crash", "frustrating", "poor", "ruined"];
+      let p = 0, n = 0;
+      pos.forEach(w => { if (s.includes(w)) p++; });
+      neg.forEach(w => { if (s.includes(w)) n++; });
+      if (p === 0 && n === 0) return { rnn: "Positive", lstm: "Neutral" };
+      if (p >= n) return { rnn: "Positive", lstm: "Positive" };
       return { rnn: "Negative", lstm: "Negative" };
     }
 
-    function colorLabel(el, label) {
-      el.textContent = label;
-      el.style.color = label === "Positive" ? "#34d399" : label === "Negative" ? "#fb7185" : "#fbbf24";
+    function styleLabel(el, val) {
+      el.textContent = val;
+      el.style.color = val === "Positive" ? "#0f766e" : val === "Negative" ? "#be123c" : "#b45309";
     }
 
-    function runSimulator() {
-      const txt = document.getElementById("simText").value || "";
-      const res = scoreText(txt);
-      colorLabel(document.getElementById("rnnSimOut"), res.rnn);
-      colorLabel(document.getElementById("lstmSimOut"), res.lstm);
+    function testSentence() {
+      const res = predictCue(document.getElementById("simInput").value || "");
+      styleLabel(document.getElementById("rnnOut"), res.rnn);
+      styleLabel(document.getElementById("lstmOut"), res.lstm);
     }
 
-    function badgeClass(label) {
-      const l = (label || "").toLowerCase();
+    function pillCls(lbl) {
+      const l = (lbl || "").toLowerCase();
       if (l.includes("pos")) return "badge b-pos";
       if (l.includes("neg")) return "badge b-neg";
       return "badge b-neu";
     }
 
-    function splitCSVLine(line) {
-      const out = [];
+    function parseLine(line) {
+      const cols = [];
       let cur = "", q = false;
       for (let i = 0; i < line.length; i++) {
         const ch = line[i];
         if (ch === '"') q = !q;
-        else if (ch === "," && !q) { out.push(cur); cur = ""; }
+        else if (ch === "," && !q) { cols.push(cur); cur = ""; }
         else cur += ch;
       }
-      out.push(cur);
-      return out.map(x => x.trim().replace(/^"|"$/g, ""));
+      cols.push(cur);
+      return cols.map(c => c.trim().replace(/^"|"$/g, ""));
     }
 
-    function parseCSV(text) {
-      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+    function parseCSV(csv) {
+      const lines = csv.trim().split(/\r?\n/).filter(Boolean);
       if (lines.length < 2) return [];
-      const headers = splitCSVLine(lines[0]).map(h => h.toLowerCase());
-      return lines.slice(1).map(line => {
-        const vals = splitCSVLine(line);
-        const obj = {};
-        headers.forEach((h, idx) => { obj[h] = vals[idx] || ""; });
+      const hdrs = parseLine(lines[0]).map(h => h.toLowerCase());
+      return lines.slice(1).map(l => {
+        const vals = parseLine(l);
+        const o = {};
+        hdrs.forEach((h, i) => { o[h] = vals[i] || ""; });
         return {
-          text: obj.text || obj.sentence || obj.content || "",
-          actual: obj.actual || obj.true_label || obj.label || "",
-          rnn_pred: obj.rnn_pred || obj.rnn || "",
-          lstm_pred: obj.lstm_pred || obj.lstm || ""
+          text: o.text || o.sentence || o.content || "",
+          actual: o.actual || o.true_label || o.label || "",
+          rnn_pred: o.rnn_pred || o.rnn || "",
+          lstm_pred: o.lstm_pred || o.lstm || ""
         };
       });
     }
 
-    function renderTable() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filter = document.getElementById("labelFilter").value;
-      const body = document.getElementById("predRows");
+    function drawTable() {
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const cls = document.getElementById("clsSelect").value;
+      const body = document.getElementById("tableRows");
 
-      const matches = allRows.filter(r => {
-        const okText = !q || r.text.toLowerCase().includes(q);
-        const okLabel = filter === "ALL" || r.actual.toLowerCase() === filter.toLowerCase();
-        return okText && okLabel;
-      });
-
-      if (!matches.length) {
-        body.innerHTML = `<tr><td colspan="4" style="color: var(--muted); text-align: center;">No matching records found.</td></tr>`;
-        return;
-      }
-
-      body.innerHTML = matches.slice(0, 50).map(r => {
-        const rnnMatch = r.rnn_pred && r.actual && r.rnn_pred.toLowerCase() === r.actual.toLowerCase();
-        const lstmMatch = r.lstm_pred && r.actual && r.lstm_pred.toLowerCase() === r.actual.toLowerCase();
-        return `
-          <tr>
-            <td>${r.text}</td>
-            <td><span class="${badgeClass(r.actual)}">${r.actual || "-"}</span></td>
-            <td class="${rnnMatch ? "ok" : "miss"}">${r.rnn_pred || "-"}</td>
-            <td class="${lstmMatch ? "ok" : "miss"}">${r.lstm_pred || "-"}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    runSimulator();
-
-    fetch("./sample_predictions.csv")
-      .then(r => r.text())
-      .then(t => {
-        allRows = parseCSV(t);
-        renderTable();
-      })
-      .catch(() => {
-        document.getElementById("predRows").innerHTML =
-          `<tr><td colspan="4" style="color: var(--muted);">Add <code>sample_predictions.csv</code> inside <code>public/</code> to display rows.</td></tr>`;
-      });
-
-    document.getElementById("searchInput").addEventListener("input", renderTable);
-    document.getElementById("labelFilter").addEventListener("change", renderTable);
-  </script>
-</body>
-</html>
+      const list = rows.filter(r => {
+        const mQ = !q || r.text.toLowerCase().includes(q);
+        const mC = cls === "ALL"
