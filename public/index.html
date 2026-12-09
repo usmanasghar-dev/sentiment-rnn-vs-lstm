@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch RNN vs. LSTM — Sentiment Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    h1 { margin-bottom: 6px; }
+    .sub { color: #475569; margin-bottom: 20px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .metric { font-size: 24px; font-weight: bold; margin-top: 6px; }
+    .chart-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .chart-box img { max-width: 100%; height: auto; border-radius: 6px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 14px;
+    }
+    th { background: #f1f5f9; }
+    .match { color: #15803d; font-weight: 600; }
+    .miss { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Scratch RNN vs. LSTM Sentiment Comparison</h1>
+  <p class="sub">Evaluated on identical held-out test split (3 classes: Negative, Neutral, Positive)</p>
+
+  <div class="cards">
+    <div class="card">
+      <div>Basic RNN (Test Accuracy)</div>
+      <div class="metric">59.43%</div>
+      <div>Macro F1: 0.5921</div>
+    </div>
+    <div class="card">
+      <div>LSTM (Test Accuracy)</div>
+      <div class="metric">62.26%</div>
+      <div>Macro F1: 0.6037</div>
+    </div>
+    <div class="card">
+      <div>Gain (LSTM vs RNN)</div>
+      <div class="metric">+2.83%</div>
+      <div>+0.0116 Macro F1</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <h3>Training &amp; Validation Curves</h3>
+    <img src="./training_curves.png" alt="Training Curves" />
+  </div>
+
+  <h3>Sample Test Predictions</h3>
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search text..." />
+    <select id="actualFilter">
+      <option value="ALL">All Actual Labels</option>
+      <option value="Positive">Positive</option>
+      <option value="Neutral">Neutral</option>
+      <option value="Negative">Negative</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Text</th>
+        <th>Actual</th>
+        <th>RNN Pred</th>
+        <th>LSTM Pred</th>
+      </tr>
+    </thead>
+    <tbody id="rowsBody"></tbody>
+  </table>
+
+  <script>
+    let allRows = [];
+
+    function parseCSV(csvText) {
+      const lines = csvText.trim().split(/\r?\n/);
+      const headers = lines[0].split(",");
+      return lines.slice(1).map(line => {
+        const parts = [];
+        let cur = "", inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') inQuotes = !inQuotes;
+          else if (ch === "," && !inQuotes) { parts.push(cur); cur = ""; }
+          else cur += ch;
+        }
+        parts.push(cur);
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h.trim()] = (parts[idx] || "").trim();
+        });
+        return obj;
+      });
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const labelFilter = document.getElementById("actualFilter").value;
+      const filtered = allRows.filter(r => {
+        const matchesText = (r.text || "").toLowerCase().includes(q);
+        const matchesLabel = labelFilter === "ALL" || r.actual === labelFilter;
+        return matchesText && matchesLabel;
+      });
+
+      const tbody = document.getElementById("rowsBody");
+      tbody.innerHTML = filtered.slice(0, 40).map(r => {
+        const rnnCls = r.rnn_pred === r.actual ? "match" : "miss";
+        const lstmCls = r.lstm_pred === r.actual ? "match" : "miss";
+        return `<tr>
+          <td>${r.text || ""}</td>
+          <td>${r.actual || ""}</td>
+          <td class="${rnnCls}">${r.rnn_pred || ""}</td>
+          <td class="${lstmCls}">${r.lstm_pred || ""}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    fetch("./sample_predictions.csv")
+      .then(res => res.text())
+      .then(txt => {
+        allRows = parseCSV(txt);
+        renderTable();
+      });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("actualFilter").addEventListener("change", renderTable);
+  </script>
+</body>
+</html>
